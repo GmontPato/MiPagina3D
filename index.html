@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech - Tienda de Tecnología</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .globe-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 2rem;
+            width: 100%;
+            height: 300px;
+        }
+        #globe-container canvas {
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">&#9733;</span>
+                <span>NovaTech</span>
+            </div>
+            <div class="nav-links">
+                <a href="#productos">Productos</a>
+                <a href="#ordenes">Mis Órdenes</a>
+                <a href="#snake">Snake Game</a>
+            </div>
+        </nav>
+        <div class="hero">
+            <div class="globe-container" id="globe-container"></div>
+            <h1>Descubre lo <span class="gradient-text">último</span> en tecnología</h1>
+            <p>Productos premium con los mejores precios del mercado</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="productos">
+            <div class="section-header">
+                <h2>Catálogo de Productos</h2>
+                <button id="btn-cargar" class="btn-primary" onclick="cargarProductos()">
+                    &#8635; Cargar Productos
+                </button>
+            </div>
+            <div id="productos-container" class="productos-grid"></div>
+        </section>
+
+        <section id="ordenes">
+            <div class="section-header">
+                <h2>Mis Órdenes</h2>
+                <div class="email-search">
+                    <input type="email" id="email-input" placeholder="Tu correo electrónico" value="cliente@example.com">
+                    <button class="btn-secondary" onclick="buscarOrdenes()">Buscar</button>
+                </div>
+            </div>
+            <div id="ordenes-container" class="ordenes-list"></div>
+        </section>
+
+        <section id="snake">
+            <div class="section-header">
+                <h2>Snake Game</h2>
+                <div class="snake-controls-header">
+                    <button id="snake-start-btn" class="btn-primary">Iniciar</button>
+                    <button id="snake-reset-btn" class="btn-reset">Reiniciar</button>
+                </div>
+            </div>
+            <div class="snake-wrapper">
+                <div class="snake-scoreboard">
+                    <div>Puntaje: <span id="snake-score">0</span></div>
+                    <div>Récord: <span id="snake-highscore">0</span></div>
+                </div>
+                <div class="snake-canvas-container">
+                    <canvas id="snake-canvas" width="400" height="400"></canvas>
+                    <div id="snake-overlay" class="snake-overlay">
+                        <h3>GAME OVER</h3>
+                        <div class="snake-final-score" id="snake-final">0</div>
+                        <p>puntos</p>
+                    </div>
+                </div>
+                <div class="snake-hint">&#8593; &#8595; &#8592; &#8594; &nbsp;o&nbsp; W A S D &nbsp;|&nbsp; Enter = Iniciar</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-producto" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modal-nombre"></h3>
+                    <span id="modal-categoria" class="badge"></span>
+                    <p id="modal-descripcion"></p>
+                    <div class="modal-price" id="modal-precio"></div>
+                    <div class="modal-stock" id="modal-stock"></div>
+                    <div class="modal-actions">
+                        <input type="email" id="modal-email" placeholder="Tu correo" value="cliente@example.com">
+                        <button onclick="ordenarProducto()" class="btn-primary">Comprar Ahora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Configuración de Three.js para una Tierra realista
+        const container = document.getElementById('globe-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+        
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(300, 300);
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.SphereGeometry(2, 64, 64);
+        
+        const textureLoader = new THREE.TextureLoader();
+        const material = new THREE.MeshPhongMaterial({
+            map: textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'),
+            bumpMap: textureLoader.load('https://unpkg.com/three-globe/example/img/earth-topology.png'),
+            bumpScale: 0.05,
+            specularMap: textureLoader.load('https://unpkg.com/three-globe/example/img/earth-water.png'),
+            specular: new THREE.Color('grey')
+        });
+
+        const earth = new THREE.Mesh(geometry, material);
+        scene.add(earth);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 3, 5);
+        scene.add(pointLight);
+
+        camera.position.z = 6;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            earth.rotation.y += 0.003;
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
